@@ -1,0 +1,384 @@
+// ==========================================================
+// Лабораторна робота №8. SCSS для створення адаптивних стилів.
+// Основа — лабораторна робота №7, варіант 1 (header#events_container).
+// ==========================================================
+
+@use "sass:map";
+
+// ---------- Кольори ----------
+$primary-color: #2E3192;
+$secondary-color: #0076A8;
+$accent-color: #00A1E4;
+$text-color: #333333;
+$muted-color: #757575;
+$card-bg: #f6f6f6;
+$white: #ffffff;
+$border-color: #e6e6e6;
+
+// ---------- Розміри шрифтів ----------
+$font-size-base: 1.6rem;
+$font-size-small: 1.2rem;
+$font-size-date: 1.3rem;
+$font-size-h2: 2.8rem;
+$font-size-h2-tablet: 2.6rem;
+$font-size-h2-mobile: 2.2rem;
+$font-size-card-title: 1.7rem;
+$font-size-event-title: 1.6rem;
+
+// ---------- Шрифти ----------
+$font-family-base: "Roboto", "Helvetica Neue", Helvetica, Arial, sans-serif;
+$font-family-heading: "Roboto Condensed", "Roboto", sans-serif;
+
+// ---------- Відступи та ефекти ----------
+$gap: 24px;
+$card-shadow: 0 12px 26px rgba($primary-color, 0.16);
+
+// ---------- Мапа брейкпоінтів ----------
+$breakpoints: (
+  mobile: 576px,
+  tablet: 768px,
+  desktop: 1024px,
+);
+
+// Міксин адаптивних стилів (mobile-first: min-width)
+@mixin respond-to($breakpoint) {
+  @if map.has-key($breakpoints, $breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+      @content;
+    }
+  } @else {
+    @error "Невідомий брейкпоінт `#{$breakpoint}`. Доступні: #{map.keys($breakpoints)}.";
+  }
+}
+
+// Міксин підняття картки при наведенні
+@mixin card-hover {
+  transform: translateY(-5px);
+  box-shadow: $card-shadow;
+}
+
+// ---------- Базові стилі ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: $text-color;
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  font-weight: 400;
+  line-height: 1.42857143;
+  background-color: $white;
+}
+
+.fontyourface {
+  font-family: $font-family-base;
+}
+
+a {
+  color: $secondary-color;
+  text-decoration: none;
+  transition: color 0.3s ease-out;
+
+  &:hover,
+  &:focus {
+    color: $accent-color;
+  }
+}
+
+h2,
+h3 {
+  margin-top: 0;
+  font-family: inherit;
+  font-weight: 500;
+  line-height: 1.1;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.clearfix::after {
+  display: table;
+  clear: both;
+  content: "";
+}
+
+// ---------- Заголовки блоків ----------
+.view-header {
+  h2 {
+    margin: 22px 0;
+    padding: 0;
+    text-align: center;
+    font-family: $font-family-heading;
+    font-size: $font-size-h2-mobile;
+    font-weight: 400;
+    line-height: 1.2;
+
+    @include respond-to(mobile) {
+      font-size: 2.4rem;
+    }
+
+    @include respond-to(tablet) {
+      margin: 30px 0;
+      font-size: $font-size-h2-tablet;
+    }
+
+    @include respond-to(desktop) {
+      font-size: $font-size-h2;
+    }
+
+    a {
+      color: $secondary-color;
+      border-bottom: 2px solid $secondary-color;
+      transition: color 0.3s ease-out, border-color 0.3s ease-out;
+
+      &:hover,
+      &:focus {
+        color: $accent-color;
+        border-bottom-color: $accent-color;
+      }
+    }
+  }
+}
+
+// ---------- header#events_container (Flexbox) ----------
+#events_container {
+  padding: 10px 0 30px;
+  background-color: $white;
+  border-bottom: 1px solid $border-color;
+}
+
+.events-flex {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: $gap;
+}
+
+.event-card {
+  display: flex;
+  flex: 0 0 100%;
+  min-width: 0;
+  animation: fadeInUp 0.5s ease both;
+
+  @include respond-to(tablet) {
+    flex-basis: calc((100% - #{$gap}) / 2);
+  }
+
+  @include respond-to(desktop) {
+    flex-basis: calc((100% - #{$gap * 3}) / 4);
+  }
+
+  > a {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    overflow: hidden;
+    color: $secondary-color;
+    background-color: $card-bg;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+    &:hover,
+    &:focus {
+      color: $secondary-color;
+      @include card-hover;
+
+      img {
+        opacity: 0.85;
+        transform: scale(1.04);
+      }
+
+      h3 {
+        color: $accent-color;
+      }
+    }
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform 0.5s ease, opacity 0.4s ease;
+  }
+
+  .event_date {
+    align-self: flex-start;
+    padding: 12px 15px 0;
+    color: $primary-color;
+    font-size: $font-size-small;
+    font-weight: 700;
+    line-height: 1.4;
+
+    @include respond-to(mobile) {
+      font-size: $font-size-date;
+    }
+
+    time {
+      white-space: nowrap;
+    }
+  }
+
+  h3 {
+    flex: 1 1 auto;
+    margin: 8px 0 0;
+    padding: 0 15px 18px;
+    color: $secondary-color;
+    font-size: $font-size-event-title;
+    font-weight: 700;
+    line-height: 1.35;
+    transition: color 0.3s ease-out;
+  }
+}
+
+// ---------- Блок новин (CSS Grid Layout) ----------
+.main-container {
+  padding-bottom: 60px;
+}
+
+.news-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $gap;
+  align-items: start;
+
+  @include respond-to(tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to(desktop) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.news-card {
+  min-width: 0;
+  background-color: $card-bg;
+  animation: fadeInUp 0.5s ease both;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+  &:hover {
+    @include card-hover;
+  }
+
+  a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    color: $secondary-color;
+
+    &:hover,
+    &:focus {
+      img {
+        opacity: 0.7;
+        transform: scale(1.03);
+      }
+
+      h3 {
+        color: $accent-color;
+      }
+    }
+  }
+
+  .news_teaser {
+    color: #444444;
+
+    img {
+      display: block;
+      width: 100%;
+      margin-bottom: -12px;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-bottom: 2px solid $muted-color;
+      opacity: 1;
+      transition: opacity 0.4s ease-out, transform 0.5s ease;
+    }
+
+    span {
+      position: relative;
+      z-index: 2;
+      display: inline-block;
+      margin-left: 15px;
+      padding: 5px 7px;
+      color: $white;
+      font-size: $font-size-small;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background-color: $muted-color;
+    }
+  }
+
+  h3 {
+    flex: 1 1 auto;
+    margin: 15px 0 30px;
+    padding: 0 15px 15px;
+    color: $secondary-color;
+    font-size: $font-size-event-title;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: color 0.3s ease-out;
+
+    @include respond-to(tablet) {
+      font-size: $font-size-card-title;
+    }
+  }
+}
+
+// ---------- Анімація появи карток ----------
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// Каскадна затримка: генерується циклом замість ручного дублювання
+@for $i from 2 through 4 {
+  .event-card:nth-child(#{$i}) {
+    animation-delay: #{($i - 1) * 0.05}s;
+  }
+}
+
+@for $i from 2 through 12 {
+  .news-card:nth-child(#{$i}) {
+    animation-delay: #{($i - 1) * 0.05}s;
+  }
+}
+
+// ---------- Доступність: зменшення руху ----------
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторна робота №8 — SCSS для адаптивних стилів</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:700,regular,italic|Roboto+Condensed:regular,700|Roboto+Slab:600&amp;subset=cyrillic,cyrillic-ext">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="fontyourface path-frontpage lang-uk">
+
+  <!--
+    Лабораторна робота №8. Варіант 1 (на основі lab7).
+    Стилі написані на SCSS і скомпільовані у css/styles.css.
+    Блок header#events_container зверстано за допомогою Flexbox,
+    сітку новин у main — за допомогою CSS Grid Layout.
+  -->
+  <header id="events_container" role="link" aria-label="Upcoming Events">
+    <div class="container">
+      <div class="region region-events">
+        <section class="views-element-container block block-views block-views-blockfront-page-news-block-4 clearfix" id="block-views-block-front-page-news-block-4">
+
+          <div class="form-group">
+            <div class="view view-front-page-news view-id-front_page_news view-display-id-block_4">
+
+              <div class="view-header">
+                <h2>
+                  <span><a href="https://lpnu.ua/events">Незабаром у Львівській політехніці</a></span>
+                </h2>
+              </div>
+
+              <div class="view-content">
+                <!-- Flex-контейнер для карток подій -->
+                <div class="events-flex clearfix">
+
+                  <article class="event-card">
+                    <a href="https://lpnu.ua/events/zaproshuiemo-vidvidaty-vystavku-kazkovi-vitrazhni-budynochky-ostapa-pavlovskoho-lisohorskoho">
+                      <img src="https://lpnu.ua/sites/default/files/styles/event_teaser/public/2026/11/25/events/38665/afishasayt-lp.jpeg?itok=-o3jNhWE" width="345" height="194" alt="Афіша виставки «Казкові вітражні будиночки»">
+                      <div class="event_date">
+                        <time datetime="2026-12-03T15:00">чт., 3 груд., 15:00</time>
+                        – <time datetime="2026-12-18T14:00">пт., 18 груд., 14:00</time>
+                      </div>
+                      <h3>Запрошуємо відвідати виставку «Казкові вітражні будиночки Остапа Павловського-Лісогорського»</h3>
+                    </a>
+                  </article>
+
+                  <article class="event-card">
+                    <a href="https://lpnu.ua/events/career-talks-vid-navychok-do-kariery">
+                      <img src="https://lpnu.ua/sites/default/files/styles/event_teaser/public/2026/11/28/events/38722/znimok-ekrana-22026-11-28-132503.jpg?itok=aKwTby2b" width="345" height="205" alt="Заставка до заходу Career Talks">
+                      <div class="event_date">
+                        <time datetime="2026-12-07T15:00">пн., 7 груд., 15:00</time>
+                        – <time datetime="2026-12-07T17:00">пн., 7 груд., 17:00</time>
+                      </div>
+                      <h3>Career Talks: «Від навичок до кар’єри»</h3>
+                    </a>
+                  </article>
+
+                  <article class="event-card">
+                    <a href="https://lpnu.ua/events/mizhnarodna-konferentsiia-dni-elektronnoho-uriaduvannia-u-tsentralnii-ta-skhidnii-yevropi">
+                      <img src="https://lpnu.ua/sites/default/files/styles/event_teaser/public/2026/4/9/events/35790/mo-conf-t.jpg?itok=FoOa8T7w" width="345" height="194" alt="Заставка конференції з електронного урядування">
+                      <div class="event_date">
+                        <time datetime="2026-12-09T10:00">ср., 9 груд., 10:00</time>
+                        – <time datetime="2026-12-11T18:00">пт., 11 груд., 18:00</time>
+                      </div>
+                      <h3>Міжнародна конференція «Дні електронного урядування у Центральній та Східній Європі»</h3>
+                    </a>
+                  </article>
+
+                  <article class="event-card">
+                    <a href="https://lpnu.ua/events/lvivska-politekhnika-zaproshuie-studentiv-na-v-zahalnouniversytetsku-olimpiadu-z-inzhenernoi">
+                      <img src="https://lpnu.ua/sites/default/files/styles/event_teaser/public/2026/11/9/events/38398/111.jpg?itok=GeS1WZxI" width="345" height="192" alt="Заставка олімпіади з інженерної графіки">
+                      <div class="event_date">
+                        <time datetime="2026-12-09T15:30">ср., 9 груд., 15:30</time>
+                        – <time datetime="2026-12-09T18:30">ср., 9 груд., 18:30</time>
+                      </div>
+                      <h3>Львівська політехніка запрошує студентів на V загальноуніверситетську олімпіаду з інженерної та комп’ютерної графіки</h3>
+                    </a>
+                  </article>
+
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </section>
+      </div>
+    </div>
+  </header>
+
+  <!-- Головний блок із сіткою новин (CSS Grid Layout) -->
+  <main class="main-container container">
+    <section class="views-element-container block block-views block-views-blockfront-page-news-block-3 clearfix" id="block-views-block-front-page-news-block-3">
+      <div class="form-group">
+        <div class="view view-front-page-news view-id-front_page_news view-display-id-block_3">
+
+          <div class="view-header">
+            <h2>
+              <span><a href="https://lpnu.ua/news">Новини університету</a></span>
+            </h2>
+          </div>
+
+          <div class="view-content">
+            <div class="news-grid clearfix">
+
+              <article class="news-card">
+                <a href="https://lpnu.ua/news/proiektnyi-ofis-zaproshuie-na-vebinar-shchodo-mozhlyvostei-prohramy-eit-ta-osoblyvostei-roboty">
+                  <div class="news_teaser">
+                    <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/7/news/38878/webinarlytvyn.png?itok=gPTAXN1Z" width="720" height="405" alt="Заставка до матеріалу">
+                    <span><time datetime="2026-12-07T15:04">7 груд. 2026, 15:04</time></span>
+                  </div>
+                  <h3>Проєктний офіс запрошує на вебінар щодо можливостей програми EIT та особливостей роботи на порталі EIT HEI</h3>
+                </a>
+              </article>
+
+              <article class="news-card">
+                <a href="https://lpnu.ua/news/naukove-tovarystvo-imeni-shevchenka-pidbylo-pidsumky-roku-u-lvivskii-politekhnitsi">
+                  <div class="news_teaser">
+                    <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/7/news/38875/img0669.JPG?itok=maboqLMY" width="720" height="405" alt="Заставка до матеріалу">
+                    <span><time datetime="2026-12-07T14:10">7 груд. 2026, 14:10</time></span>
+                  </div>
+                  <h3>Наукове товариство імені Шевченка підбило підсумки року у Львівській політехніці</h3>
+                </a>
+              </article>
+
+              <article class="news-card">
+                <a href="https://lpnu.ua/news/studentski-proiekty-lvivskoi-politekhniky-otrymaiut-hrantove-finansuvannia-z-oblasnoho">
+                  <div class="news_teaser">
+                    <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/7/news/38867/geminigeneratedimaget6y6d6t6y6d6t6y6.jpg?itok=137YbQvX" width="720" height="405" alt="Заставка до матеріалу">
+                    <span><time datetime="2026-12-07T12:41">7 груд. 2026, 12:41</time></span>
+                  </div>
+                  <h3>Студентські проєкти Львівської політехніки отримають грантове фінансування з обласного бюджету Львівщини</h3>
+                </a>
+              </article>
+
+              <article class="news-card">
+                <a href="https://lpnu.ua/news/u-lvivskii-politekhnitsi-obhovoryly-mekhanizmy-vyiavlennia-zmov-na-publichnykh-zakupivliakh">
+                  <div class="news_teaser">
+                    <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/7/news/38858/5znimok-ekrana-2026-12-07-102550.png?itok=knKtWn7S" width="720" height="405" alt="Заставка до матеріалу">
+                    <span><time datetime="2026-12-07T10:38">7 груд. 2026, 10:38</time></span>
+                  </div>
+                  <h3>У Львівській політехніці обговорили механізми виявлення змов на публічних закупівлях</h3>
+                </a>
+              </article>
+
+              <article class="news-card">
+                <a href="https://lpnu.ua/news/predstavnytsia-mon-rozpovila-pro-osnovni-problemy-u-vzaiemodii-iz-zakladamy-vyshchoi-osvity-ta">
+                  <div class="news_teaser">
+                    <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/7/news/38855/1img0440-1.jpg?itok=SO5PmU4u" width="720" height="405" alt="Заставка до матеріалу">
+                    <span><time datetime="2026-12-07T10:01">7 груд. 2026, 10:01</time></span>
+                  </div>
+                  <h3>Представниця МОН розповіла про основні проблеми у взаємодії із закладами вищої освіти та судову практику</h3>
+                </a>
+              </article>
+
+              <article class="news-card">
+                <a href="https://lpnu.ua/news/novi-pravyla-peredachi-maina-zakladiv-osvity-v-orendu-ta-maibutni-zminy-do-normatyvnykh">
+                  <div class="news_teaser">
+                    <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/7/news/38854/i5mg0420-1.jpg?itok=wmtnvBQX" width="720" height="405" alt="Заставка до матеріалу">
+                    <span><time datetime="2026-12-07T09:45">7 груд. 2026, 09:45</time></span>
+                  </div>
+                  <h3>Нові правила передачі майна закладів освіти в оренду та майбутні зміни до нормативних документів</h3>
+                </a>
+              </article>
+
+              <article class="news-card">
+                <a href="https://lpnu.ua/news/u-lvivskii-politekhnitsi-obhovoryly-kaznacheiske-obsluhovuvannia-universytetiv">
+                  <div class="news_teaser">
+                    <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/7/news/38853/1img0403.jpg?itok=vFOMpqFb" width="720" height="405" alt="Заставка до матеріалу">
+                    <span><time datetime="2026-12-07T09:35">7 груд. 2026, 09:35</time></span>
+                  </div>
+                  <h3>У Львівській політехніці обговорили казначейське обслуговування університетів</h3>
+                </a>
+              </article>
+
+              <article class="news-card">
+                <a href="https://lpnu.ua/news/predstavnyk-fondu-derzhmaina-roziasnyv-niuansy-orendy-ta-uzufruktu-dlia-universytetiv-na">
+                  <div class="news_teaser">
+                    <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/5/news/38851/5img0518.jpg?itok=LplrOPuT" width="720" height="405" alt="Заставка до матеріалу">
+                    <span><time datetime="2026-12-05T14:50">5 груд. 2026, 14:50</time></span>
+                  </div>
+                  <h3>Представник Фонду держмайна роз’яснив нюанси оренди та узуфрукту для університетів на форумі у Львівській політехніці</h3>
+                </a>
+              </article>
+
+              <article class="news-card">
+                <a href="https://lpnu.ua/news/yak-pratsiuie-antykoruptsiina-prohrama-v-universytetakh-i-khto-pidpadaie-pid-ii-diiu">
+                  <div class="news_teaser">
+                    <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/5/news/38850/7img0575.jpg?itok=zrSg1M9m" width="720" height="405" alt="Заставка до матеріалу">
+                    <span><time datetime="2026-12-05T14:31">5 груд. 2026, 14:31</time></span>
+                  </div>
+                  <h3>Як працює антикорупційна програма в університетах і хто підпадає під її дію</h3>
+                </a>
+              </article>
+
+              <article class="news-card">
+                <a href="https://lpnu.ua/news/shcho-naibilshe-vysnazhuie-finansysta-abo-pro-resurs-vidpovidalnist-i-pravo-na-pomylku">
+                  <div class="news_teaser">
+                    <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/5/news/38849/5img0551.jpg?itok=bvoCvYM2" width="720" height="405" alt="Заставка до матеріалу">
+                    <span><time datetime="2026-12-05T14:16">5 груд. 2026, 14:16</time></span>
+                  </div>
+                  <h3>Що найбільше виснажує фінансиста, або Про ресурс, відповідальність і право на помилку</h3>
+                </a>
+              </article>
+
+              <article class="news-card">
+                <a href="https://lpnu.ua/news/vid-biudzhetnoi-ustanovy-do-dnt-pershyi-prorektor-kai-podilyvsia-dosvidom-reformuvannia">
+                  <div class="news_teaser">
+                    <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/5/news/38848/5img0457.jpg?itok=QbhTmW4s" width="720" height="405" alt="Заставка до матеріалу">
+                    <span><time datetime="2026-12-05T14:00">5 груд. 2026, 14:00</time></span>
+                  </div>
+                  <h3>Від бюджетної установи до ДНТ: перший проректор КАІ поділився досвідом реформування університету</h3>
+                </a>
+              </article>
+
+              <article class="news-card">
+                <a href="https://lpnu.ua/news/uzufrukt-zamist-operatyvnoho-upravlinnia-u-lvivskii-politekhnitsi-obhovoryly-reformu-mainovykh">
+                  <div class="news_teaser">
+                    <img src="https://lpnu.ua/sites/default/files/styles/teaser/public/2026/12/4/news/38845/1img0267.jpg?itok=ych_5I8b" width="720" height="405" alt="Заставка до матеріалу">
+                    <span><time datetime="2026-12-04T17:03">4 груд. 2026, 17:03</time></span>
+                  </div>
+                  <h3>Узуфрукт замість оперативного управління: у Львівській політехніці обговорили реформу майнових відносин для закладів вищої освіти</h3>
+                </a>
+              </article>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+</body>
+
+</html>
